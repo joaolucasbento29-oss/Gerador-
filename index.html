@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerador de Código Aleatório</title>
+    <style>
+        /* Estilização básica para ficar bonito */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            background-color: #f0f2f5;
+        }
+        .container {
+            background: white;
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 300px;
+        }
+        #display-codigo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #2c3e50;
+            background: #ecf0f1;
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            border: 2px dashed #bdc3c7;
+            min-height: 30px;
+            word-wrap: break-word;
+        }
+        button {
+            background-color: #3498db;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: background 0.3s;
+        }
+        button:hover {
+            background-color: #2980b9;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Gerador Aleatório</h2>
+    <div id="display-codigo">Clique abaixo para gerar</div>
+    <button onclick="gerarCodigo()">Gerar Novo Código</button>
+</div>
+
+<script>
+    function gerarCodigo() {
+        // Define os caracteres permitidos
+        const caracteres = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789';
+        const tamanhoDoCodigo = 8;
+        let resultado = '';
+
+        for (let i = 0; i < tamanhoDoCodigo; i++) {
+            // Escolhe um índice aleatório da string de caracteres
+            const indiceAleatorio = Math.floor(Math.random() * caracteres.length);
+            resultado += caracteres.charAt(indiceAleatorio);
+        }
+
+        // Exibe o código na tela
+        document.getElementById('display-codigo').innerText = resultado;
+    }
+</script>
+
+</body>
+</html>
